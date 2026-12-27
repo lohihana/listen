@@ -1,0 +1,7 @@
+{
+  "name": "lohihana-linux-x64-compiler",
+  "private": true,
+  "devDependencies": {
+    "@oven/bun-linux-x64": "1.5.0"
+  }
+}

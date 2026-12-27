@@ -1,0 +1,27 @@
+{
+  "name": "lohihana-listen",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "description": "Local listener for Lohihana assignments, returned reviews and mentions",
+  "author": "Lohihana",
+  "repository": { "type": "git", "url": "git+https://github.com/lohihana/listen.git" },
+  "homepage": "https://github.com/lohihana/listen#readme",
+  "bugs": { "url": "https://github.com/lohihana/listen/issues" },
+  "license": "Apache-2.0",
+  "type": "module",
+  "files": ["dist/*.js", "lohihana.mjs", "README.md", "OPERATIONS.md", "PLATFORMS.md", "LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"],
+  "bin": { "lohihana": "lohihana.mjs" },
+  "engines": { "node": ">=22.17" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:linux-x64": "npm run build && sh compile-linux.sh",
+    "test:linux-x64": "npm run build:linux-x64 && node --test test/linux-x64.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "build:release": "node release/build.mjs",
+    "test:release": "node --test test/release.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "25.3.4",
+    "typescript": "5.9.3"
+  }
+}

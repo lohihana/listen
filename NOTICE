@@ -1,0 +1,46 @@
+Lohihana Listen
+Copyright 2026 Lohihana
+
+The listener is licensed under Apache-2.0. Standalone binaries incorporate
+Bun 1.5.0 (MIT) and components under their own licenses. See
+THIRD_PARTY_LICENSES.md or run lohihana --licenses for the Bun inventory
+and GNU Library/Lesser General Public License texts. You may modify and
+relink for your own use and reverse engineer to debug those modifications.
+
+Source and relinking
+
+Listener source and build scripts for this release
+https://github.com/lohihana/listen/tree/v0.1.0-beta.1
+Bun source, build scripts, bindings and patches
+https://github.com/oven-sh/bun/tree/bun-v1.5.0
+JavaScriptCore and WebKit (LGPL 2)
+https://github.com/oven-sh/WebKit/tree/98ba5155977261a0fdb17431816ab17b7fff031b
+TinyCC (LGPL 2.1)
+https://github.com/oven-sh/tinycc/tree/05f0fafaa3be31e31d7b4b5c17dc60f62c991171
+
+1. Check out Bun at bun-v1.5.0. Follow that tree's build prerequisites
+   for the intended OS and CPU. For WebKit, clone oven-sh/WebKit into
+   vendor/WebKit, run bun sync-webkit-source to select the pinned revision
+   from scripts/build/deps/webkit.ts, then edit the library. For TinyCC,
+   first build with the pinned sources so scripts/build/deps/tinycc.ts
+   fetches and patches vendor/tinycc. Edit that directory, retain its
+   .ref stamp and rebuild. Use bun run build:local for local WebKit.
+   The build recompiles the bindings and links a replacement Bun runtime.
+2. On a Linux x64 build host, use a separate checkout of the matching
+   listener source. Install the three locked dependency sets as described
+   in RELEASE.md and run npm run build. Copy the modified Bun binary for
+   the target into the corresponding path below, preserving execute mode.
+   For Linux x64 the replacement is also the build compiler. For other
+   targets keep the Linux x64 compiler installed.
+
+   linux-x64     compiler/node_modules/@oven/bun-linux-x64/bin/bun
+   linux-arm64   compiler/targets/node_modules/@oven/bun-linux-aarch64/bin/bun
+   darwin-x64    compiler/targets/node_modules/@oven/bun-darwin-x64/bin/bun
+   darwin-arm64  compiler/targets/node_modules/@oven/bun-darwin-aarch64/bin/bun
+   windows-x64   compiler/targets/node_modules/@oven/bun-windows-x64/bin/bun.exe
+
+3. Run sh compile-linux.sh TARGET dist/lohihana (use dist/lohihana.exe
+   for Windows). For a local macOS build, transfer it to the Mac and run
+   codesign --force --sign - dist/lohihana, then codesign --verify --strict
+   dist/lohihana. Test on the target. Keep local builds separate from the
+   distributed binaries and their checksums.
